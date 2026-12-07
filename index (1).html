@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kursus C++ dari Nol</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F8;--sf:#fff;--ink:#10223A;--mu:#5A6B80;--ac:#2457D6;--ok:#12805C;--bad:#C0392B;--ln:#D5DEE9;--cd:#0F1E33;--ct:#E6EEF9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1624;--sf:#13233A;--ink:#E6EEF9;--mu:#93A5BC;--ac:#7FA2FF;--ok:#3CC592;--bad:#FF7A6B;--ln:#25384F;--cd:#070F1B}}
+:root[data-theme="dark"]{--bg:#0C1624;--sf:#13233A;--ink:#E6EEF9;--mu:#93A5BC;--ac:#7FA2FF;--ok:#3CC592;--bad:#FF7A6B;--ln:#25384F;--cd:#070F1B}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Bricolage Grotesque",system-ui,sans-serif;max-width:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:1px solid var(--ln);padding:.7rem 1rem;display:flex;gap:.4rem 1rem;align-items:center;flex-wrap:wrap}
+h1{font-size:1.2rem;margin:0;font-weight:800}h2{margin:0 0 .3rem;font-size:1.5rem;font-weight:800}h3{margin:1.2rem 0 .3rem}
+.pg{flex:1;min-width:120px;height:8px;background:var(--ln);border-radius:9px;overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+small{color:var(--mu)}
+.w{display:grid;grid-template-columns:260px minmax(0,1fr);gap:1.5rem;max-width:1100px;margin:0 auto;padding:1.2rem 1rem}
+nav{display:flex;flex-direction:column;position:sticky;top:5rem;align-self:start;border-left:2px solid var(--ln);margin-left:.5rem}
+.n{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:.7rem;align-items:center;padding:.4rem .6rem .4rem 0;color:var(--mu);font-size:.95rem}
+.n .dot{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ln);margin-left:-8px;flex:none}
+.n.tr .dot{border-radius:3px;transform:rotate(45deg)}
+.n.ok .dot{background:var(--ok);border-color:var(--ok)}
+.n.cur{color:var(--ink);font-weight:800}.n.cur .dot{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+.n:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:1.2rem 1.4rem;margin-bottom:1rem}
+.tabs{display:flex;gap:.3rem;margin:.6rem 0 1rem;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.t{all:unset;cursor:pointer;padding:.45rem .9rem;color:var(--mu);font-weight:600;border-bottom:3px solid transparent}.t.on{color:var(--ink);border-color:var(--ac)}
+.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:.55rem 1rem;font:inherit;font-weight:600;cursor:pointer}
+:root:not([data-theme="light"]) .b{color:#0C1624}
+.b.g{background:transparent;color:var(--ac);border:1px solid var(--ln)}.b:disabled{opacity:.45;cursor:not-allowed}
+pre{background:var(--cd);color:var(--ct);padding:1rem;border-radius:8px;overflow-x:auto;font:.9rem/1.6 "JetBrains Mono",ui-monospace,monospace;margin:1rem 0}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;background:color-mix(in srgb,var(--ac) 13%,transparent);padding:.1em .35em;border-radius:4px}
+pre code{background:none;padding:0}
+.q{margin:1rem 0;padding:1rem;border:1px solid var(--ln);border-radius:8px}.q p{margin:.3rem 0 .6rem}
+.lv{color:var(--ac)}
+label.o{display:block;padding:.45rem .7rem;border:1px solid var(--ln);border-radius:6px;margin:.35rem 0;cursor:pointer}
+label.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+label.o.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.m{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88rem}
+textarea{width:100%;min-height:140px;font:.9rem/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:.7rem}
+.ans{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:.8rem;margin:.4rem 0 0}
+.io{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem}.io pre{margin:.2rem 0}.q ul{margin:.3rem 0}.brk{border-left:5px solid var(--ok)}#tmr{font:600 1.6rem "JetBrains Mono",monospace;margin-right:.8rem}
+li.p::marker{color:var(--ok)}li.f::marker{color:var(--bad)}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,300%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;transition:transform .3s;z-index:20;max-width:90vw}#toast.on{transform:translate(-50%,0)}
+@media(max-width:760px){.w{grid-template-columns:minmax(0,1fr)}nav{position:static;flex-direction:row;overflow-x:auto;border-left:0;border-bottom:2px solid var(--ln);margin:0}.n{white-space:nowrap;padding:.5rem .8rem}.n .dot{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Kursus C++ dari Nol</h1><div class="pg"><i id="pb"></i></div><small id="pt"></small><small id="sv"></small></header>
+<div class="w"><nav id="nav" aria-label="Daftar materi"></nav><main id="m"></main></div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=s=>esc(s).replace(/~([^~]+)~/g,'<code>$1</code>');
+const L=(t,b,c,...q)=>({t,b,c,q}), T=(t,p,k,s)=>({t,p,k,s,tr:1});
+const C=[
+L('Pengenalan dan memulai',`<p>C++ adalah bahasa pemrograman yang cepat. Ia dipakai untuk game, sistem operasi, dan aplikasi yang butuh performa tinggi.</p><p>Kode ditulis di file berekstensi <code>.cpp</code>. Lalu <b>kompiler</b> (misalnya <code>g++</code>) mengubahnya menjadi program yang bisa dijalankan: <code>g++ hello.cpp -o hello</code>.</p><p>Program paling sederhana punya dua bagian penting: <code>#include &lt;iostream&gt;</code> untuk memanggil pustaka input/output, dan fungsi <code>main()</code> sebagai titik awal program dijalankan.</p>`,
+`#include <iostream>
+using namespace std;
+
+int main() {
+  cout << "Halo, C++!";
+  return 0;
+}`,
+[`Ekstensi file kode C++ yang umum adalah…`,'.cpp','.html','.exe','.txt'],
+[`Fungsi yang pertama dijalankan saat program C++ berjalan adalah…`,'main()','start()','run()','init()'],
+[`Perintah g++ untuk mengompilasi ~hello.cpp~ menjadi program bernama ~hello~ adalah…`,'g++ hello.cpp -o hello','g++ hello -o hello.cpp','run hello.cpp','cpp hello -c']),
+L('Sintaks',`<p>Setiap pernyataan diakhiri <b>titik koma (;)</b>. Blok kode dibungkus <b>kurung kurawal { }</b>.</p><p>C++ <b>peka huruf besar-kecil</b>: <code>cout</code> dan <code>Cout</code> dianggap berbeda, jadi yang kedua menyebabkan error.</p><p>Baris <code>using namespace std;</code> membuat kita tidak perlu menulis <code>std::</code> di depan <code>cout</code>. Tanpa baris itu, tulis <code>std::cout</code>.</p>`,
+`#include <iostream>
+
+int main() {
+  std::cout << "Tanpa using namespace";
+  return 0;
+}`,
+[`Setiap pernyataan C++ diakhiri dengan…`,';',':','.',','],
+[`Manakah yang akan error karena huruf besar-kecil?`,`Cout << 5;`,`cout << 5;`,`std::cout << 5;`,`cout << "5";`],
+[`Tanpa ~using namespace std;~, cara menulis yang benar adalah…`,`std::cout << 1;`,`cout::std << 1;`,`std.cout << 1;`,`std->cout << 1;`]),
+L('Output',`<p><code>cout</code> mencetak ke layar memakai operator <code>&lt;&lt;</code> (anggap sebagai panah yang mengirim data ke layar). Beberapa <code>&lt;&lt;</code> bisa dirangkai dalam satu baris.</p><p>Teks ditulis dalam tanda kutip ganda, angka tanpa kutip. Baris baru dibuat dengan <code>\\n</code> atau <code>endl</code>.</p>`,
+`cout << "Baris 1\\n";
+cout << "Baris 2" << endl;
+cout << "Angka: " << 25;`,
+[`Operator yang dipakai ~cout~ untuk mengirim data adalah…`,'<<','>>','=>','<-'],
+[`Perintah mana yang TIDAK membuat baris baru?`,`cout << "A";`,`cout << "A\\n";`,`cout << "A" << endl;`,`cout << "A" << "\\n";`],
+[`Output dari ~cout << "A" << 1+2 << "B";~ adalah…`,'A3B','A1+2B','A12B','AB3']),
+L('Komentar',`<p>Komentar adalah catatan untuk manusia dan diabaikan kompiler. Gunakan untuk menjelaskan kode atau menonaktifkan baris sementara.</p><p>Satu baris: <code>// catatan</code>. Banyak baris: <code>/* catatan */</code>.</p>`,
+`// Komentar satu baris
+cout << "Terlihat"; // komentar di akhir baris
+/* Komentar
+   banyak baris */`,
+[`Komentar satu baris diawali dengan…`,'//','#','--','/*'],
+[`Komentar banyak baris ditulis dengan…`,'/* ... */','// ... //','<!-- -->','## ... ##'],
+[`Output dari ~cout << "A"; // cout << "B";~ adalah…`,'A','AB','B','Error']),
+L('Variabel',`<p>Variabel adalah wadah bernama untuk menyimpan nilai. Bentuknya <code>tipe nama = nilai;</code>.</p><p>Nama variabel diawali huruf atau <code>_</code>, tanpa spasi, dan peka huruf besar-kecil. Tambahkan <code>const</code> jika nilainya tidak boleh diubah lagi.</p>`,
+`int umur = 17;
+string nama = "Budi";
+const double PI = 3.14;
+umur = 18;  // boleh diubah
+cout << nama << " " << umur;`,
+[`Cara membuat variabel bilangan bulat ~x~ bernilai 5:`,'int x = 5;','x int = 5;','integer x := 5;','var x = 5;'],
+[`Nama variabel yang valid adalah…`,'_nilai2','2nilai','nilai 2','nilai-2'],
+[`Hasil dari ~const int a = 3; a = 4;~ adalah…`,'Error saat kompilasi','a menjadi 4','a menjadi 7','Hanya warning']),
+T('Tryout 1',`Buat program lengkap yang menyimpan nama (string) dan umur (int) di variabel, lalu mencetak keduanya dengan cout, misalnya: Budi 17.`,
+[['#include <iostream>',/#include\s*<iostream>/],['fungsi int main()',/int\s+main\s*\(/],['variabel int',/\bint\s+\w+\s*=/],['variabel string',/\bstring\s+\w+\s*=/],['mencetak dengan cout',/cout\s*<</]],
+`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+  string nama = "Budi";
+  int umur = 17;
+  cout << nama << " " << umur;
+  return 0;
+}`),
+L('Input pengguna',`<p><code>cin</code> membaca input dari keyboard memakai operator <code>&gt;&gt;</code>. Arahnya berlawanan dengan <code>cout</code>: data masuk ke variabel. Variabelnya harus dibuat lebih dulu.</p><p>Untuk teks yang mengandung spasi, gunakan <code>getline(cin, nama);</code>.</p>`,
+`int umur;
+cout << "Umur: ";
+cin >> umur;
+cout << "Tahun depan " << umur + 1;`,
+[`Operator yang dipakai ~cin~ adalah…`,'>>','<<','=','->'],
+[`Membaca satu baris teks berspasi ke string ~s~:`,'getline(cin, s);','cin << s;','cin.line(s);','read(s);'],
+[`Jika pengguna mengetik 7, output dari ~int a; cin >> a; cout << a * 2;~ adalah…`,'14','7','72','Error']),
+L('Tipe data',`<p>Tipe dasar: <code>int</code> bilangan bulat, <code>double</code> dan <code>float</code> bilangan desimal, <code>char</code> satu karakter (kutip tunggal), <code>bool</code> true/false, dan <code>string</code> teks (kutip ganda).</p><p>Penting: pembagian dua <code>int</code> menghasilkan <code>int</code>, jadi bagian desimalnya dibuang. Ingat juga <code>'2'</code> (karakter) berbeda dengan <code>2</code> (angka).</p>`,
+`int a = 10;
+double b = 3.5;
+char c = 'A';
+bool ok = true;
+string s = "Hai";
+cout << a / 4;  // 2, bukan 2.5`,
+[`Tipe untuk menyimpan satu karakter:`,'char','string','int','bool'],
+[`Tipe yang paling cocok untuk menyimpan 9.75:`,'double','int','char','bool'],
+[`Output dari ~int a = 7; cout << a / 2;~ adalah…`,'3','3.5','4','3.0']),
+L('Operator',`<p>Aritmetika: <code>+ - * / %</code> (<code>%</code> = sisa bagi). Penugasan: <code>=</code>, <code>+=</code>, <code>-=</code>. Perbandingan: <code>== != &lt; &gt; &lt;= &gt;=</code>, hasilnya true atau false. Logika: <code>&amp;&amp;</code> (dan), <code>||</code> (atau), <code>!</code> (bukan).</p><p>Awas: <code>=</code> menugaskan nilai, sedangkan <code>==</code> membandingkan.</p>`,
+`int x = 10;
+x += 5;                      // 15
+cout << x % 4;               // 3
+cout << (x > 10 && x < 20);  // 1`,
+[`Operator untuk sisa bagi adalah…`,'%','/','\\','#'],
+[`Untuk membandingkan apakah dua nilai sama, gunakan…`,'==','=','=>','!='],
+[`Output dari ~int x = 5; x += 3; cout << x % 3;~ adalah…`,'2','8','3','0']),
+L('If...Else',`<p><code>if</code> menjalankan kode hanya jika kondisinya benar. <code>else if</code> menguji kondisi lain, dan <code>else</code> berjalan bila semua kondisi sebelumnya salah. Kondisi ditulis di dalam tanda kurung.</p><p>Program memeriksa dari atas ke bawah dan berhenti di blok pertama yang cocok.</p>`,
+`int nilai = 75;
+if (nilai >= 80) {
+  cout << "A";
+} else if (nilai >= 70) {
+  cout << "B";
+} else {
+  cout << "C";
+}`,
+[`Kata kunci untuk blok yang berjalan jika semua kondisi salah:`,'else','elif','otherwise','then'],
+[`Kondisi yang benar untuk “x antara 1 dan 10”:`,'x >= 1 && x <= 10','x >= 1 || x <= 10','x > 1 & < 10','1 < x < 10 and'],
+[`Output dari ~int x = 5; if (x = 0) cout << "A"; else cout << "B";~ adalah…`,'B','A','Error','AB']),
+L('Switch',`<p><code>switch</code> memilih satu dari banyak kasus berdasarkan nilai sebuah variabel. Setiap <code>case</code> diakhiri <code>break</code> supaya tidak “jatuh” ke kasus berikutnya. <code>default</code> berjalan jika tidak ada yang cocok.</p><p>Nilai <code>case</code> harus sejenis dengan variabelnya: <code>case 2</code> untuk angka, <code>case '2'</code> untuk karakter. Menukar keduanya adalah penyebab umum hasil selalu masuk default.</p>`,
+`int hari = 2;
+switch (hari) {
+  case 1: cout << "Senin"; break;
+  case 2: cout << "Selasa"; break;
+  default: cout << "Tidak ada";
+}`,
+[`Kata kunci untuk menghentikan sebuah case:`,'break','stop','exit','end'],
+[`Bagian ~switch~ yang berjalan jika tidak ada case yang cocok:`,'default','else','otherwise','none'],
+[`Output dari ~int x = 1; switch (x) { case 1: cout << "A"; case 2: cout << "B"; break; default: cout << "C"; }~ adalah…`,'AB','A','B','ABC']),
+T('Tryout 2',`Buat program yang membaca angka hari (1 sampai 3) dengan cin, lalu memakai switch untuk mencetak Senin, Selasa, atau Rabu. Selain itu, cetak “gak ada”.`,
+[['membaca dengan cin',/cin\s*>>/],['memakai switch',/switch\s*\(/],['ada case 1, 2, dan 3',/case\s*1[\s\S]*case\s*2[\s\S]*case\s*3/],['memakai break',/break\s*;/],['ada default',/default\s*:/]],
+`#include <iostream>
+using namespace std;
+
+int main() {
+  int hari;
+  cin >> hari;
+  switch (hari) {
+    case 1: cout << "Senin"; break;
+    case 2: cout << "Selasa"; break;
+    case 3: cout << "Rabu"; break;
+    default: cout << "gak ada";
+  }
+  return 0;
+}`)];
+
+const I=['#include <iostream>',/#include\s*<iostream>/],M=['fungsi int main()',/int\s+main\s*\(/],O=['mencetak dengan cout',/cout\s*<</],CI=['membaca dengan cin',/cin\s*>>/];
+const H='#include <iostream>\nusing namespace std;\n\nint main() {\n',E='  return 0;\n}';
+/* Soal koding orisinal bergaya TLX: [judul, deskripsi, masukan, keluaran, contoh masuk, contoh keluar, pemeriksaan, solusi] */
+const P={
+0:[['Halo Dunia','Cetak tulisan ~Halo, Dunia!~ ke layar.','Tidak ada.','Satu baris berisi teks di atas.','-','Halo, Dunia!',[I,M,O,['teks Halo, Dunia!',/Halo, Dunia!/]],H+'  cout << "Halo, Dunia!";\n'+E],
+['Dua Baris','Cetak ~Halo~ di baris pertama dan ~C++~ di baris kedua.','Tidak ada.','Dua baris sesuai deskripsi.','-','Halo\nC++',[I,M,O,['pindah baris (endl atau \\n)',/endl|\\n/],['teks Halo lalu C++',/Halo[\s\S]*C\+\+/]],H+'  cout << "Halo" << endl;\n  cout << "C++";\n'+E]],
+1:[['Tanpa Namespace','Cetak ~Selamat belajar~ tanpa baris ~using namespace std;~. Gunakan ~std::cout~.','Tidak ada.','Satu baris berisi teks di atas.','-','Selamat belajar',[I,M,['memakai std::cout',/std::cout/],['tanpa using namespace',/^(?![\s\S]*using\s+namespace)/],['teks Selamat belajar',/Selamat belajar/]],'#include <iostream>\n\nint main() {\n  std::cout << "Selamat belajar";\n'+E],
+['Tiga Pernyataan','Cetak ~Satu~, ~Dua~, ~Tiga~ masing-masing di barisnya sendiri, memakai tiga perintah ~cout~ terpisah.','Tidak ada.','Tiga baris sesuai deskripsi.','-','Satu\nDua\nTiga',[I,M,['tiga perintah cout',/cout[\s\S]*cout[\s\S]*cout/],['teks Satu, Dua, Tiga',/Satu[\s\S]*Dua[\s\S]*Tiga/],['pindah baris',/endl|\\n/]],H+'  cout << "Satu" << endl;\n  cout << "Dua" << endl;\n  cout << "Tiga";\n'+E]],
+2:[['Segitiga Bintang','Cetak tiga baris: satu bintang, dua bintang, lalu tiga bintang.','Tidak ada.','Tiga baris berisi tanda ~*~.','-','*\n**\n***',[I,M,O,['ada pindah baris',/(endl|\\n)[\s\S]*(endl|\\n)/],['ada ***',/\*\*\*/]],H+'  cout << "*" << endl;\n  cout << "**" << endl;\n  cout << "***";\n'+E],
+['Teks dan Angka','Cetak ~Total: 25 + 17 = 42~ dengan hasil penjumlahan dihitung C++, bukan diketik langsung.','Tidak ada.','Satu baris berisi teks di atas.','-','Total: 25 + 17 = 42',[I,M,O,['menghitung 25 + 17',/25\s*\+\s*17/],['teks Total:',/Total:/]],H+'  cout << "Total: 25 + 17 = " << 25 + 17;\n'+E]],
+3:[['Baris Tersembunyi','Tulis perintah ~cout~ untuk ~"Halo"~ dan ~"Dunia"~, lalu jadikan yang kedua komentar agar hanya ~Halo~ yang tercetak.','Tidak ada.','Satu baris: Halo','-','Halo',[I,M,['cout Halo aktif',/^\s*cout\s*<<\s*"Halo"/m],['cout Dunia jadi komentar',/\/\/\s*cout\s*<<\s*"Dunia"|\/\*[\s\S]*?"Dunia"[\s\S]*?\*\//]],H+'  cout << "Halo";\n  // cout << "Dunia";\n'+E],
+['Program Berkomentar','Tulis program yang mencetak ~Selesai~ dan memuat satu komentar ~//~ serta satu komentar ~/* */~.','Tidak ada.','Satu baris: Selesai','-','Selesai',[I,M,O,['komentar //',/\/\/.+/],['komentar /* */',/\/\*[\s\S]*\*\//]],'/* Program latihan komentar */\n'+H+'  cout << "Selesai"; // cetak hasil\n'+E]],
+4:[['Umur Tahun Depan','Simpan umur ~17~ di variabel ~int~, lalu cetak umur tahun depan.','Tidak ada.','Satu bilangan bulat.','-','18',[I,M,O,['variabel int bernilai 17',/\bint\s+\w+\s*=\s*17/],['menambah 1',/\+\s*1|1\s*\+|\+\+/]],H+'  int umur = 17;\n  cout << umur + 1;\n'+E],
+['Luas Persegi Panjang','Buat ~panjang~ = 8 (dengan ~const~) dan ~lebar~ = 5, lalu cetak luasnya.','Tidak ada.','Satu bilangan bulat.','-','40',[I,M,O,['const int panjang = 8',/const\s+int\s+panjang\s*=\s*8/],['variabel lebar = 5',/\blebar\s*=\s*5/],['menghitung panjang * lebar',/panjang\s*\*\s*lebar|lebar\s*\*\s*panjang/]],H+'  const int panjang = 8;\n  int lebar = 5;\n  cout << panjang * lebar;\n'+E]],
+6:[['Sapa Pengguna','Baca satu kata (nama), lalu cetak ~Halo, ~ diikuti nama dan tanda seru.','Satu kata berupa nama.','Satu baris sapaan.','Budi','Halo, Budi!',[I,M,CI,['variabel string',/\bstring\s+\w+/],['teks Halo, ',/Halo,\s/]],H+'  string nama;\n  cin >> nama;\n  cout << "Halo, " << nama << "!";\n'+E],
+['Jumlah Dua Bilangan','Baca dua bilangan bulat A dan B, lalu cetak A + B.','Dua bilangan bulat dipisah spasi.','Satu bilangan bulat.','7 5','12',[I,M,O,['membaca dua bilangan',/cin\s*>>[\s\S]*>>|cin\s*>>[\s\S]*cin\s*>>/],['menjumlahkan',/\w+\s*\+\s*\w+/]],H+'  int a, b;\n  cin >> a >> b;\n  cout << a + b;\n'+E]],
+7:[['Rata-rata Dua Nilai','Baca dua bilangan bulat, cetak rata-ratanya sebagai bilangan desimal (pakai ~double~).','Dua bilangan bulat dipisah spasi.','Satu bilangan desimal.','7 4','5.5',[I,M,O,CI,['memakai double',/\bdouble\b/],['membagi dengan 2',/\/\s*2(\.0)?\b/]],H+'  int a, b;\n  cin >> a >> b;\n  double r = (a + b) / 2.0;\n  cout << r;\n'+E],
+['Konversi Suhu','Baca suhu Celsius (~double~), cetak Fahrenheit dengan rumus ~C * 9 / 5 + 32~.','Satu bilangan.','Satu bilangan.','100','212',[I,M,O,CI,['memakai double',/\bdouble\b/],['rumus * 9 / 5 + 32',/9[\s\S]*5[\s\S]*32/]],H+'  double c;\n  cin >> c;\n  cout << c * 9 / 5 + 32;\n'+E]],
+8:[['Sisa Bagi Dua','Baca bilangan bulat N, cetak sisa N dibagi 2 (0 jika genap, 1 jika ganjil).','Satu bilangan bulat.','Satu bilangan: 0 atau 1.','7','1',[I,M,O,CI,['memakai operator % 2',/%\s*2/]],H+'  int n;\n  cin >> n;\n  cout << n % 2;\n'+E],
+['Bagi dan Sisa','Baca bilangan bulat A dan B (B bukan nol). Cetak hasil bagi bulat dan sisanya, dipisah spasi.','Dua bilangan bulat dipisah spasi.','Dua bilangan bulat dipisah spasi.','17 5','3 2',[I,M,O,CI,['hasil bagi A / B',/\w+\s*\/\s*\w+/],['sisa A % B',/\w+\s*%\s*\w+/]],H+'  int a, b;\n  cin >> a >> b;\n  cout << a / b << " " << a % b;\n'+E]],
+9:[['Genap atau Ganjil','Baca bilangan bulat N. Cetak ~genap~ jika N habis dibagi 2, selain itu cetak ~ganjil~.','Satu bilangan bulat.','Satu kata: genap atau ganjil.','7','ganjil',[I,M,CI,['memakai if dan else',/\bif\s*\([\s\S]*\belse\b/],['memakai % 2',/%\s*2/],['ada teks genap dan ganjil',/genap[\s\S]*ganjil|ganjil[\s\S]*genap/]],H+'  int n;\n  cin >> n;\n  if (n % 2 == 0) cout << "genap";\n  else cout << "ganjil";\n'+E],
+['Predikat Nilai','Baca nilai bulat 0 sampai 100. Cetak A jika 80 ke atas, B jika 70 sampai 79, C jika 60 sampai 69, selain itu D.','Satu bilangan bulat.','Satu huruf: A, B, C, atau D.','75','B',[I,M,CI,['memakai else if',/else\s+if/],['membandingkan 80, 70, 60',/80[\s\S]*70[\s\S]*60/],['mencetak A, B, C, D',/["']A["'][\s\S]*["']B["'][\s\S]*["']C["'][\s\S]*["']D["']/]],H+'  int n;\n  cin >> n;\n  if (n >= 80) cout << "A";\n  else if (n >= 70) cout << "B";\n  else if (n >= 60) cout << "C";\n  else cout << "D";\n'+E]],
+10:[['Nama Bulan','Baca angka 1 sampai 3. Cetak ~Januari~, ~Februari~, atau ~Maret~. Selain itu cetak ~tidak ada~.','Satu bilangan bulat.','Satu baris teks.','2','Februari',[I,M,CI,['memakai switch',/switch\s*\(/],['ada case 1, 2, dan 3',/case\s*1[\s\S]*case\s*2[\s\S]*case\s*3/],['memakai break',/break\s*;/],['ada default',/default\s*:/]],H+'  int n;\n  cin >> n;\n  switch (n) {\n    case 1: cout << "Januari"; break;\n    case 2: cout << "Februari"; break;\n    case 3: cout << "Maret"; break;\n    default: cout << "tidak ada";\n  }\n'+E],
+['Kalkulator Mini','Baca bilangan bulat A, satu karakter operator (+, -, atau *), lalu bilangan bulat B. Cetak hasilnya.','A, operator, dan B dipisah spasi.','Satu bilangan bulat.','6 * 4','24',[I,M,CI,['memakai switch',/switch\s*\(/],['variabel char',/\bchar\b/],['case karakter + - *',/case\s*'\+'[\s\S]*case\s*'-'[\s\S]*case\s*'\*'/],['memakai break',/break\s*;/]],H+`  int a, b;\n  char op;\n  cin >> a >> op >> b;\n  switch (op) {\n    case '+': cout << a + b; break;\n    case '-': cout << a - b; break;\n    case '*': cout << a * b; break;\n  }\n`+E]]
+};
+let S=null;try{S=JSON.parse(localStorage.getItem('kursus-cpp'))}catch(e){}
+S=S||{d:{},a:{},c:{},h:[],qa:{},i:0,v:2};
+if(!S.v){C.forEach((x,k)=>{if(!x.tr){delete S.c[k];delete S.a[k]}});S.v=2}
+let tab=0,ord={},tm;
+const q3=['Mudah','Sedang','Sulit'];
+const lk=k=>C[k].tr&&[0,1,2,3,4].some(j=>!S.d[k-5+j]);
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const now=()=>new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+function save(){try{localStorage.setItem('kursus-cpp',JSON.stringify(S));$('#sv').textContent='Tersimpan otomatis '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}catch(e){$('#sv').textContent='Penyimpanan tidak tersedia di tampilan ini'}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3800)}
+function shufAll(){ord={};(C[S.i].q||[]).forEach((q,k)=>ord[k]=shuf(q.slice(1)))}
+function go(i){clearInterval(tm);S.i=i;tab=0;shufAll();save();draw();scrollTo(0,0)}
+function draw(){const i=S.i,x=C[i];
+ $('#nav').innerHTML=C.map((y,k)=>`<button class="n${y.tr?' tr':''}${S.d[k]?' ok':''}${k==i?' cur':''}" onclick="go(${k})" ${lk(k)?'disabled title="Selesaikan 5 materi sebelumnya"':''}><span class="dot"></span>${y.t}</button>`).join('');
+ const n=Object.keys(S.d).length;$('#pb').style.width=n/C.length*100+'%';$('#pt').textContent=n+' dari '+C.length+' bagian selesai';
+ $('#m').innerHTML=x.tr?tryout(i,x):lesson(i,x);
+ const a=$('#cd');if(a)a.textContent=x.c;const b=$('#sol');if(b)b.textContent=x.s}
+function lesson(i,x){
+ const tabs=['Materi','Kuis 3 tahap','Tanya tutor'].map((t,k)=>`<button class="t${k==tab?' on':''}" onclick="tab=${k};draw()">${t}</button>`).join('');
+ return `<div class="card"><h2>${x.t}</h2><div class="tabs">${tabs}</div>`+(tab==0?`${x.b}<pre><code id="cd"></code></pre><button class="b" onclick="tab=1;draw()">Lanjut ke kuis</button>`:tab==1?quiz(i,x):qa(i))+'</div>'}
+function quiz(i,x){const r=S.c[i]&&S.c[i].k?S.c[i]:null,a=S.a[i]||[];
+ let h=`<p>Tahap 1 berupa pilihan ganda. Tahap 2 dan 3 adalah soal koding bergaya <a href="https://tlx.toki.id" target="_blank" rel="noopener">TLX</a> (platform latihan TOKI): tulis programnya, uji dengan contoh masukan di komputermu memakai g++, lalu kumpulkan. Halaman ini memeriksa struktur kode, bukan menjalankannya. Minimal 2 dari 3 tahap harus lulus agar materi selesai.</p>`+x.q.map((q,k)=>k?code(i,k,r,a):`<div class="q"><b class="lv">Tahap ${k+1}: ${q3[k]}</b><p>${fm(q[0])}</p>`+ord[k].map(o=>{const on=a[k]===o,c=r?(o===q[1]?' ok':on?' bad':''):'';return `<label class="o${c}${/[;(){}<>=]/.test(o)?' m':''}"><input type="radio" name="q${k}" ${on?'checked':''} ${r?'disabled':''} data-v="${esc(o)}" onchange="pick(${k},this)"> ${esc(o)}</label>`}).join('')+'</div>').join('');
+ h+=r?`<p><b>Skor ${r.s} dari 3.</b> ${r.s>=2?'Materi selesai dan kemajuan sudah tersimpan.':'Pelajari materinya sekali lagi, lalu ulangi kuis.'}</p><button class="b g" onclick="redo()">Ulangi kuis</button>`:`<button class="b" id="sb" onclick="sub()" ${ready(a)?'':'disabled'}>Kumpulkan jawaban</button>`;
+ const hs=S.h.filter(z=>z.i==i).slice(0,5);
+ return h+(hs.length?'<h3>Riwayat pengumpulan</h3>'+hs.map(z=>`<div><small>${z.t}</small>: skor ${z.s} dari 3</div>`).join(''):'')}
+const ready=a=>!!(a[0]&&a[1]&&a[1].trim()&&a[2]&&a[2].trim());
+function inp(k,el){(S.a[S.i]=S.a[S.i]||[])[k]=el.value;$('#sb').disabled=!ready(S.a[S.i])}
+function code(i,k,r,a){const p=P[i][k-1];
+ return `<div class="q"><b class="lv">Tahap ${k+1}: ${q3[k]}</b><h3>${esc(p[0])}</h3><p>${fm(p[1])}</p><p><b>Format Masukan:</b> ${fm(p[2])}<br><b>Format Keluaran:</b> ${fm(p[3])}</p><div class="io"><div><small>Contoh Masukan</small><pre>${esc(p[4])}</pre></div><div><small>Contoh Keluaran</small><pre>${esc(p[5])}</pre></div></div><textarea aria-label="Kode tahap ${k+1}" placeholder="Tulis kode C++ di sini…" ${r?'readonly':''} oninput="inp(${k},this)" onchange="save()">${esc(a[k]||'')}</textarea>`+(r?`<p><b>${r.ok[k]?'Lulus':'Belum lulus'}</b>: ${r.k[k].filter(z=>z[0]).length} dari ${r.k[k].length} pemeriksaan.</p><ul>`+r.k[k].map(z=>`<li class="${z[0]?'p':'f'}">${esc(z[1])}</li>`).join('')+`</ul><details><summary>Lihat contoh solusi</summary><pre>${esc(p[7])}</pre></details>`:'')+'</div>'}
+function pick(k,el){const i=S.i;(S.a[i]=S.a[i]||[])[k]=el.dataset.v;save();$('#sb').disabled=!ready(S.a[i])}
+function sub(){const i=S.i,a=S.a[i],k=[null,1,2].map(n=>n&&P[i][n-1][6].map(z=>[z[1].test(a[n]),z[0]])),ok=[a[0]===C[i].q[0][1],...[1,2].map(n=>k[n].filter(z=>z[0]).length>=Math.ceil(k[n].length*.6))],s=ok.filter(Boolean).length,t=now();
+ S.c[i]={s,t,k,ok};S.h.unshift({i,s,t});if(s>=2)S.d[i]=1;save();draw();
+ if(s>=2)toast(C[i+1]&&C[i+1].tr&&!lk(i+1)?'Materi selesai dan tersimpan. Tryout sudah terbuka!':'Materi selesai. Kemajuan tersimpan otomatis.')}
+function redo(){const a=S.a[S.i]||[];delete S.c[S.i];S.a[S.i]=[null,a[1],a[2]];shufAll();save();draw()}
+function qa(i){return `<p>Bingung dengan materi ini? Tulis pertanyaanmu. Tutor menjawab dalam bahasa Indonesia.</p><textarea id="q" aria-label="Pertanyaan" placeholder="Contoh: kenapa switch perlu break?"></textarea><p><button class="b" id="ab" onclick="ask()">Kirim pertanyaan</button></p>`+(S.qa[i]||[]).map(z=>`<div class="q"><b>${esc(z.q)}</b><div class="ans">${esc(z.a)}</div></div>`).join('')}
+async function ask(){const i=S.i,q=$('#q').value.trim();if(!q)return;const b=$('#ab');b.disabled=true;b.textContent='Menjawab…';let a;
+ try{const sm=window.claude&&await claude.use('sample');
+  if(!sm)a='Jawaban otomatis belum tersedia di tampilan ini. Pertanyaanmu sudah tersimpan; tanyakan juga langsung ke Claude di chat.';
+  else a=(await sm(`Kamu tutor C++ yang sabar untuk pemula, mengikuti kurikulum W3Schools. Materi saat ini: ${C[i].t}. Jawab dalam bahasa Indonesia, jelas, maksimal 150 kata, dan beri contoh kode kecil bila perlu.\n\nPertanyaan: ${q}`)).text}
+ catch(e){a=e&&e.code=='rate_limited'?'Terlalu banyak pertanyaan. Coba lagi sebentar lagi.':e&&e.code=='not_granted'?'Izin untuk menjawab belum diberikan.':'Jawaban gagal dimuat. Coba kirim ulang.'}
+ (S.qa[i]=S.qa[i]||[]).unshift({q,a});save();tab=2;draw()}
+function tryout(i,x){const r=S.c[i];
+ let h=`<div class="card"><h2>${x.t}</h2><p>${x.p}</p><textarea id="tc" aria-label="Kode jawaban" placeholder="Tulis kode C++ di sini…" oninput="S.a[S.i]=this.value" onchange="save()" ${r?'readonly':''}>${esc(S.a[i]||'')}</textarea>`;
+ if(!r)return h+`<p><button class="b" onclick="chk()">Kumpulkan dan periksa</button></p></div>`;
+ h+=`<h3>Hasil pemeriksaan: ${r.s} dari ${r.k.length}</h3><ul>`+r.k.map(z=>`<li class="${z[0]?'p':'f'}">${z[0]?'Ada':'Belum ada'}: ${esc(z[1])}</li>`).join('')+`</ul><details><summary>Lihat contoh solusi</summary><pre><code id="sol"></code></pre></details><p><button class="b g" onclick="redoT()">Coba lagi</button></p></div>`;
+ if(S.d[i])h+=`<div class="card brk"><h3>Jeda istirahat</h3><p>Kerja bagus. Minum, regangkan badan, dan istirahatkan mata sebelum lanjut.</p><span id="tmr">05:00</span><button class="b" onclick="brk()">Mulai jeda 5 menit</button> ${C[i+1]?`<button class="b g" onclick="go(${i+1})">Lanjut sekarang</button>`:''}</div>`;
+ return h}
+function chk(){const i=S.i,x=C[i],code=$('#tc').value,k=x.k.map(z=>[z[1].test(code),z[0]]),s=k.filter(z=>z[0]).length;
+ S.a[i]=code;S.c[i]={s,k,t:now()};if(s>=Math.ceil(k.length*.6))S.d[i]=1;save();draw();toast(S.d[i]?'Tryout lulus. Kemajuan tersimpan otomatis.':'Belum lulus. Lengkapi yang kurang lalu coba lagi.')}
+function redoT(){delete S.c[S.i];save();draw()}
+function brk(){let s=300;clearInterval(tm);tm=setInterval(()=>{s--;const e=$('#tmr');if(e)e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(tm);toast('Jeda selesai. Siap lanjut belajar?')}},1000)}
+S.i=Math.min(Math.max(S.i||0,0),C.length-1);if(lk(S.i))S.i=0;
+$('#sv').textContent=Object.keys(S.d).length?'Kemajuan sebelumnya dipulihkan':'Simpan otomatis aktif';
+shufAll();draw();
+</script>
+</body>
+</html>
