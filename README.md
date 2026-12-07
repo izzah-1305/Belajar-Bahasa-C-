@@ -15,9 +15,9 @@
 
 ## 👋 Kenapa proyek ini ada?
 
-Halo! Aku **masih pemula** dan sedang belajar C++ dengan bantuan AI. Cara itu terasa sangat efektif, jadi aku membuat sebuah kursus web supaya pengalaman belajar yang sama bisa dinikmati siapa saja: urutan materi yang rapi, penjelasan yang jelas, latihan yang bertahap, dan jeda istirahat supaya tidak burnout.
+Halo! Aku **Baru Disini** dan sedang belajar C++ Dengan AI. Cara itu terasa sangat efektif, jadi aku membuat sebuah kursus web supaya pengalaman belajar yang sama bisa dinikmati siapa saja: urutan materi yang rapi, penjelasan yang jelas, latihan yang bertahap, dan jeda istirahat supaya tidak burnout.
 
-Proyek ini **belum sempurna**, dan justru di situlah kamu bisa ikut serta. Kalau kamu menemukan bug, punya ide materi baru, atau sekadar ingin memperbaiki salah ketik, **kamu sangat diterima di sini**. Pemula juga boleh. Aku sendiri pemula. 🙌
+Proyek ini **belum sempurna**, dan justru di situlah kamu bisa ikut serta. Kalau kamu menemukan bug, punya ide materi baru, atau sekadar ingin memperbaiki salah ketik, **kamu sangat diterima di sini**. orang baru juga boleh. Aku sendiri Baru. 🙌
 
 ---
 
